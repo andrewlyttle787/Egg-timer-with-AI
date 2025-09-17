@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egg Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Egg Timer</h1>
+        <div id="mainLayout" class="main-layout">
+            <div id="app">
+            <div class="timer-setup">
+                <label for="duration" id="durationLabel">Set Timer (seconds):</label>
+                <input type="number" id="duration" min="1" value="60" aria-labelledby="durationLabel" aria-live="polite">
+            </div>
+            <div class="timer-presets">
+                <button class="preset-btn" data-seconds="240">Soft Boiled (4 min)</button>
+                <button class="preset-btn" data-seconds="360">Medium Boiled (6 min)</button>
+                <button class="preset-btn" data-seconds="480">Hard Boiled (8 min)</button>
+            </div>
+            <div class="custom-preset-row">
+                <input type="text" id="customPresetName" placeholder="Preset name" maxlength="16">
+                <button id="savePresetBtn" class="preset-btn">Save Preset</button>
+            </div>
+            <div id="customPresets" class="timer-presets"></div>
+            <div class="timer-controls" role="group" aria-label="Timer controls">
+                <button id="startBtn" aria-label="Start timer" tabindex="0">Start</button>
+                <button id="pauseStopBtn" aria-label="Pause or stop timer" tabindex="0">Pause</button>
+                <button id="resetBtn" aria-label="Reset timer" tabindex="0">Reset</button>
+            </div>
+            <div class="timer-display">
+                <span id="countdown">01:00</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div class="timer-sound" role="group" aria-label="Sound and settings">
+                <label for="soundToggle" id="soundLabel">
+                    <input type="checkbox" id="soundToggle" checked aria-labelledby="soundLabel">
+                    Sound On
+                </label>
+                <button id="settingsBtn" class="settings-btn" title="Settings" aria-label="Open settings" tabindex="0">⚙️</button>
+            </div>
+
+            <!-- Settings Modal -->
+            <div id="settingsModal" class="settings-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+                <div class="settings-content">
+                    <h2 id="settingsTitle">Settings</h2>
+                    <div class="setting-row">
+                        <label for="volumeRange" id="volumeLabel">Sound Volume:</label>
+                        <input type="range" id="volumeRange" min="0" max="1" step="0.01" value="1" aria-labelledby="volumeLabel">
+                    </div>
+                    <div class="setting-row">
+                        <label for="themeSelect" id="themeLabel">Theme:</label>
+                        <select id="themeSelect" aria-labelledby="themeLabel">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                    <button id="closeSettingsBtn" class="settings-close-btn" aria-label="Close settings" tabindex="0">Close</button>
+                </div>
+            </div>
+            </div>
+            <div id="sidePanel" class="side-panel">
+                <div id="multiTimers" class="multi-timers-section" aria-label="Multiple timers"></div>
+                <button id="addTimerBtn" class="preset-btn" style="margin-bottom: 18px;">Add Timer</button>
+                <div id="timerHistory" class="timer-history-section" aria-label="Timer history">
+                    <h3>Timer History</h3>
+                    <ul id="historyList"></ul>
+                </div>
+            </div>
+        </div>
+    <script src="app.js"></script>
+</body>
+</html>
