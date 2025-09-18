@@ -1,3 +1,30 @@
+// --- Egg Progress Drawing ---
+function drawEggProgress(percent, finished) {
+	const eggSVG = document.getElementById('eggProgressSVG');
+	if (!eggSVG) return;
+	let cracks = '';
+	let highlight = '<ellipse cx="60" cy="90" rx="18" ry="10" fill="#fff" opacity="0.5"/>';
+	if (!finished) {
+		// Jagged cracks, more intervals
+		const crackDefs = [
+			// Each array is a jagged polyline for a crack
+			["120,140 110,150 100,160 90,170 80,180 70,170 60,160 50,150 40,140"],
+			["80,60 82,80 78,100 80,120 82,140 80,180"],
+			["56,104 60,110 70,112 80,114 90,112 100,110 104,104"],
+			["100,80 110,100 120,120 110,140 100,160"],
+			["60,80 50,100 40,120 50,140 60,160"],
+			["80,120 85,130 90,140 95,150 100,160"],
+			["80,120 75,130 70,140 65,150 60,160"]
+		];
+		// Add cracks at more frequent intervals
+		let crackCount = Math.floor(percent * crackDefs.length);
+		for (let i = 0; i < crackCount; i++) {
+			cracks += `<polyline points="${crackDefs[i]}" stroke="#bfc9d1" stroke-width="3" fill="none" />`;
+		}
+	}
+	let yolk = finished ? '<ellipse cx="80" cy="180" rx="28" ry="16" fill="#f7e7b7"/>' : '';
+	eggSVG.innerHTML = `<svg viewBox="0 0 160 240"><ellipse cx="80" cy="120" rx="64" ry="96" fill="url(#eggShade)" stroke="#e3e7ed" stroke-width="4"/>${highlight}${cracks}${yolk}<defs><radialGradient id="eggShade" cx="60%" cy="40%" r="70%"><stop offset="0%" stop-color="#fffbe6"/><stop offset="80%" stop-color="#f4f6fb"/><stop offset="100%" stop-color="#e3e7ed"/></radialGradient></defs></svg>`;
+}
 // Auto-populate timer history on page load
 window.addEventListener('DOMContentLoaded', () => {
 	if (historyList && historyList.children.length === 0) {
@@ -266,27 +293,24 @@ themeSelect.addEventListener('change', () => {
 function playFancyBeep() {
 	if (isBeeping) return;
 	isBeeping = true;
-	let up = true;
+	let pulse = true;
 	beepInterval = setInterval(() => {
 		const ctx = new (window.AudioContext || window.webkitAudioContext)();
 		const oscillator = ctx.createOscillator();
 		const gain = ctx.createGain();
-		const delay = ctx.createDelay();
-		oscillator.type = 'sawtooth';
-		// Siren effect: oscillate between two frequencies
-		oscillator.frequency.setValueAtTime(up ? 900 : 1400, ctx.currentTime);
-		up = !up;
-		gain.gain.value = beepVolume * 0.7;
-		delay.delayTime.value = 0.18;
+		oscillator.type = 'square';
+		// Rapid pulsing beep, higher pitch
+		oscillator.frequency.setValueAtTime(pulse ? 1800 : 1200, ctx.currentTime);
+		pulse = !pulse;
+		gain.gain.value = beepVolume * 0.9;
 		oscillator.connect(gain);
-		gain.connect(delay);
-		delay.connect(ctx.destination);
+		gain.connect(ctx.destination);
 		oscillator.start();
 		setTimeout(() => {
 			oscillator.stop();
 			ctx.close();
-		}, 350);
-	}, 400);
+		}, 180);
+	}, 220);
 }
 // Preset buttons logic
 document.querySelectorAll('.preset-btn').forEach(btn => {
@@ -432,6 +456,8 @@ function updateDisplay() {
 		let total = parseInt(durationInput.value, 10) || 1;
 		let percent = Math.max(0, Math.min(100, ((total - remaining) / total) * 100));
 		progressBar.style.width = `${percent}%`;
+		// Egg progress drawing
+		drawEggProgress(percent / 100, false);
 	}
 	// Remove visual alert if not finished
 	if (appContainer) {
@@ -458,6 +484,8 @@ function startTimer() {
 			if (appContainer) {
 				appContainer.classList.add('timer-finished');
 			}
+			// Draw raw egg when finished
+			drawEggProgress(1, true);
 		}
 	}, 1000);
 }

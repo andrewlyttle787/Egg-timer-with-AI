@@ -1,3 +1,39 @@
+.egg-progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    margin-right: 32px;
+    height: 260px;
+}
+#eggProgressSVG svg {
+    width: 160px;
+    height: 240px;
+    display: block;
+}
+.egg-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+.egg-title-row h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2d3a4a;
+    text-shadow: 1px 2px 8px #bfc9d1;
+}
+.egg-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #bfc9d1;
+    background: #fff;
+}
 .side-panel.dark {
     background: #222;
 }
@@ -197,6 +233,41 @@
     align-items: center;
     justify-content: center;
     z-index: 1000;
+}
+/* Settings and Note Modal */
+.settings-modal {
+    background: rgba(44, 62, 80, 0.18);
+}
+.settings-modal .settings-content {
+    background: #fffbe6;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px #bfc9d1;
+    padding: 2rem 2.2rem 1.5rem 2.2rem;
+    min-width: 320px;
+    max-width: 90vw;
+    color: #2d3a4a;
+}
+.settings-modal .setting-row {
+    margin-bottom: 1.2rem;
+}
+.settings-close-btn {
+    background: #2193b0;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6em 1.2em;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+.settings-close-btn:active {
+    background: #17627a;
+}
+.history-note {
+    min-width: 120px;
+    color: #b07c2f;
+    font-style: italic;
+    word-break: break-word;
 }
 .settings-content {
     background: #fff;

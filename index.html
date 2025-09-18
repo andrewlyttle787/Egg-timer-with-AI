@@ -7,8 +7,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Egg Timer</h1>
-        <div id="mainLayout" class="main-layout">
+    <div class="egg-title-row">
+        <span class="egg-icon" aria-label="Egg" role="img">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="24" cy="28" rx="16" ry="20" fill="none" stroke="#e3e7ed" stroke-width="2"/>
+                <ellipse cx="24" cy="34" rx="7" ry="4" fill="#f7e7b7"/>
+            </svg>
+        </span>
+        <h1>Egg Timer</h1>
+        <span class="egg-icon" aria-label="Egg" role="img">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="24" cy="28" rx="16" ry="20" fill="#fffbe6" stroke="#e3e7ed" stroke-width="2"/>
+                <ellipse cx="24" cy="34" rx="7" ry="4" fill="#f7e7b7"/>
+            </svg>
+        </span>
+    </div>
+            <div id="mainLayout" class="main-layout">
+            <div class="egg-progress-container">
+                <span id="eggProgressSVG"></span>
+            </div>
             <div id="app">
             <div class="timer-setup">
                 <label for="duration" id="durationLabel">Set Timer (seconds):</label>
@@ -68,6 +85,18 @@
                 <div id="timerHistory" class="timer-history-section" aria-label="Timer history">
                     <h3>Timer History</h3>
                     <ul id="historyList"></ul>
+                </div>
+            </div>
+
+            <!-- Timer Completion Note Modal -->
+            <div id="noteModal" class="settings-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+                <div class="settings-content">
+                    <h2 id="noteTitle">Timer Finished!</h2>
+                    <div class="setting-row">
+                        <label for="noteInput" id="noteLabel">Add a note about your result:</label>
+                        <input type="text" id="noteInput" maxlength="64" aria-labelledby="noteLabel" placeholder="e.g. Eggs were perfect!">
+                    </div>
+                    <button id="saveNoteBtn" class="settings-close-btn" aria-label="Save note and close" tabindex="0">Save Note</button>
                 </div>
             </div>
         </div>
